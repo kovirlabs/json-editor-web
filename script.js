@@ -55,14 +55,24 @@ function renderEditor() {
     const rootContainer = { root: currentData };
     const tree = createNode(currentData, 'root', rootContainer, 'root');
     editorContainer.appendChild(tree);
+
+    // Update global data in case root was changed
+    currentData = rootContainer.root;
+}
+
+function getType(value) {
+    if (value === null) return 'null';
+    if (Array.isArray(value)) return 'array';
+    return typeof value;
 }
 
 function createNode(value, key, parent, parentKey) {
     const nodeDiv = document.createElement('div');
     nodeDiv.className = 'tree-node';
 
-    const isObject = value !== null && typeof value === 'object' && !Array.isArray(value);
-    const isArray = Array.isArray(value);
+    const currentType = getType(value);
+    const isObject = currentType === 'object';
+    const isArray = currentType === 'array';
 
     // Key/Label rendering
     const headerDiv = document.createElement('div');
@@ -111,10 +121,39 @@ function createNode(value, key, parent, parentKey) {
     }
     headerDiv.appendChild(keyInput);
 
+    // Type Selector
+    const typeSelect = document.createElement('select');
+    typeSelect.className = 'node-type-select';
+    const types = ['string', 'number', 'boolean', 'object', 'array', 'null'];
+    types.forEach(t => {
+        const option = document.createElement('option');
+        option.value = t;
+        option.textContent = t;
+        if (t === currentType) option.selected = true;
+        typeSelect.appendChild(option);
+    });
+
+    typeSelect.onchange = (e) => {
+        const newType = e.target.value;
+        let newValue;
+        switch (newType) {
+            case 'string': newValue = ""; break;
+            case 'number': newValue = 0; break;
+            case 'boolean': newValue = false; break;
+            case 'object': newValue = {}; break;
+            case 'array': newValue = []; break;
+            case 'null': newValue = null; break;
+        }
+        parent[key] = newValue;
+        renderEditor();
+    };
+
+    headerDiv.appendChild(typeSelect);
+
     if (isObject || isArray) {
         const typeSpan = document.createElement('span');
         typeSpan.className = 'node-type';
-        typeSpan.textContent = isArray ? `Array[${value.length}]` : `Object{${Object.keys(value).length}}`;
+        typeSpan.textContent = isArray ? `[${value.length}]` : `{${Object.keys(value).length}}`;
         headerDiv.appendChild(typeSpan);
     } else {
         const separator = document.createElement('span');
@@ -124,20 +163,32 @@ function createNode(value, key, parent, parentKey) {
         const valueInput = document.createElement('input');
         valueInput.className = 'node-value';
 
-        if (typeof value === 'boolean') {
+        if (currentType === 'boolean') {
             valueInput.type = 'checkbox';
             valueInput.checked = value;
             valueInput.onchange = (e) => updateValue(parent, key, e.target.checked);
-        } else {
+        } else if (currentType !== 'null') {
             valueInput.type = 'text';
-            valueInput.value = value === null ? 'null' : value;
+            valueInput.value = value;
             valueInput.onchange = (e) => {
                 let val = e.target.value;
-                if (val === 'null') val = null;
-                else if (!isNaN(val) && val.trim() !== '') val = Number(val);
+                if (currentType === 'number') {
+                    if (!isNaN(val) && val.trim() !== '') {
+                        val = Number(val);
+                    } else {
+                        val = 0; // fallback if invalid number
+                    }
+                }
                 updateValue(parent, key, val);
             };
         }
+
+        if (currentType === 'null') {
+            valueInput.type = 'text';
+            valueInput.value = 'null';
+            valueInput.disabled = true;
+        }
+
         headerDiv.appendChild(valueInput);
     }
 
