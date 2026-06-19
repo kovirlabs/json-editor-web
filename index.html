@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>JSON Editor</h1>
+        <div class="controls">
+            <input type="file" id="file-input" accept=".json">
+            <button id="save-btn" disabled>Save JSON</button>
+        </div>
+    </header>
+    <main id="editor-container">
+        <!-- The JSON tree will be rendered here -->
+        <p class="placeholder">Please open a JSON file to begin.</p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

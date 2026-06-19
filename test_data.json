@@ -1,0 +1,11 @@
+{
+  "name": "Jane Doe",
+  "age": 30,
+  "isEmployee": true,
+  "skills": ["JavaScript", "HTML", "CSS"],
+  "address": {
+    "street": "123 Main St",
+    "city": "Anytown",
+    "zipCode": "12345"
+  }
+}
