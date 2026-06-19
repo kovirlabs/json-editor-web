@@ -1,0 +1,156 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+header {
+    background-color: #fff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+main {
+    padding: 20px;
+}
+
+#editor-container {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    min-height: 400px;
+    overflow-x: auto;
+}
+
+.placeholder {
+    color: #777;
+    font-style: italic;
+}
+
+/* Tree View Styles */
+.tree-node {
+    margin-left: 20px;
+    margin-bottom: 4px;
+}
+
+.node-header {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.node-header:hover {
+    background-color: #f9f9f9;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    display: inline-block;
+    width: 16px;
+    text-align: center;
+    font-size: 0.8em;
+    color: #555;
+    user-select: none;
+    margin-right: 4px;
+}
+
+.spacer {
+    display: inline-block;
+    width: 16px;
+    margin-right: 4px;
+}
+
+.node-key-input {
+    font-weight: bold;
+    color: #d14;
+    margin-right: 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 1em;
+    font-family: monospace;
+    width: 120px;
+}
+
+.node-key-input:focus {
+    border: 1px solid #ccc;
+    background: #fff;
+    outline: none;
+}
+
+.disabled-key {
+    color: #555;
+}
+
+.node-type {
+    color: #999;
+    font-size: 0.9em;
+    margin-left: 8px;
+    font-style: italic;
+}
+
+.node-value {
+    padding: 2px 4px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 1em;
+    min-width: 150px;
+}
+
+.node-children {
+    border-left: 1px dashed #ccc;
+    margin-left: 7px;
+    padding-left: 10px;
+}
+
+.node-controls {
+    margin-left: 10px;
+    display: flex;
+    gap: 4px;
+    opacity: 0; /* Hide by default, show on hover */
+    transition: opacity 0.2s;
+}
+
+.node-header:hover .node-controls {
+    opacity: 1;
+}
+
+.icon-btn {
+    background: none;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 1em;
+    padding: 0 4px;
+    line-height: 1.2;
+    color: #555;
+}
+
+.icon-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.add-btn {
+    color: #28a745;
+}
+
+.del-btn {
+    color: #dc3545;
+}
