@@ -98,10 +98,25 @@ main {
     color: #555;
 }
 
+.node-type-select {
+    margin: 0 4px;
+    font-size: 0.85em;
+    padding: 1px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: #666;
+    cursor: pointer;
+}
+
+.node-type-select:hover, .node-type-select:focus {
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+
 .node-type {
     color: #999;
     font-size: 0.9em;
-    margin-left: 8px;
+    margin-left: 4px;
     font-style: italic;
 }
 
